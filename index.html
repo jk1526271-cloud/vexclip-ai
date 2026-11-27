@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>VEXCLIP AI — Long videos to Shorts</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#0d1422;--line:#26334a;--muted:#9aa9c1;--text:#f5f8ff;--cyan:#5ee7f5;--blue:#6585ff;--green:#5ce0ae;--red:#ff7b89}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#17274b 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#123544 0,transparent 30%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--text)}
+.wrap{width:min(1040px,calc(100% - 32px));margin:auto;padding:26px 0 56px}
+nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:58px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.08em}.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#07101d;font-size:21px;box-shadow:0 8px 28px #5ee7f533}.navtag{font-size:12px;color:#b7c7df;border:1px solid var(--line);padding:8px 12px;border-radius:99px;background:#10192a}
+.hero{text-align:center;max-width:760px;margin:0 auto 34px}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #2a4760;background:#102033;color:#9beefa;border-radius:99px;padding:8px 13px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(36px,7vw,66px);line-height:1.02;letter-spacing:-.055em;margin:20px 0 14px}h1 span{background:linear-gradient(90deg,var(--cyan),#a5b7ff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:clamp(15px,2vw,18px);line-height:1.7;color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:18px;align-items:start}.card{border:1px solid var(--line);background:linear-gradient(160deg,#141f33ed,#0e1625f2);border-radius:22px;padding:24px;box-shadow:0 20px 70px #0005}.card h2{font-size:18px;margin:0 0 7px}.sub{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 22px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#0a1120;border:1px solid var(--line);padding:5px;border-radius:13px;margin-bottom:20px}.tab{border:0;border-radius:9px;background:transparent;color:var(--muted);padding:11px 8px;font-weight:700;cursor:pointer}.tab.active{background:#233754;color:white;box-shadow:inset 0 0 0 1px #3d5d84}
+.field{margin:16px 0}.field label{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;margin-bottom:9px}.hint{font-size:11px;color:var(--muted);font-weight:500}
+input[type=url],input[type=number]{width:100%;background:#0a1220;border:1px solid #2a3952;color:white;border-radius:12px;padding:14px;font:inherit;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #5ee7f51a}
+.upload{border:1px dashed #49617f;background:#0a1423;border-radius:14px;padding:21px 14px;text-align:center;cursor:pointer}.upload strong{display:block;margin:8px 0 4px}.upload small{color:var(--muted)}input[type=file]{display:none}.file-name{color:var(--cyan);font-size:12px;margin-top:9px;overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary{width:100%;border:0;border-radius:13px;padding:15px 18px;margin-top:9px;background:linear-gradient(100deg,#55dce9,#7188ff);color:#07101d;font-size:15px;font-weight:850;cursor:pointer;box-shadow:0 12px 30px #5a9aff2b;transition:.2s}.primary:hover{transform:translateY(-1px);filter:brightness(1.06)}.primary:disabled{opacity:.55;cursor:wait;transform:none}
+.status{display:none;margin-top:18px;border:1px solid var(--line);border-radius:13px;background:#0a1220;padding:14px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.status.show{display:block}.status.error{border-color:#793e50;color:#ffb4bd}.status.ok{border-color:#286b5a;color:#a8f5d9}.clips a{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:#b7f6ff;background:#14263a;border:1px solid #2b5267;border-radius:10px;padding:12px;margin-top:9px}.clips a:hover{background:#1b344c}.clips small{color:var(--muted)}
+.side{display:grid;gap:14px}.info{padding:18px}.info .ico{font-size:22px}.info h3{font-size:14px;margin:10px 0 5px}.info p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}.steps{display:grid;gap:13px}.step{display:flex;gap:11px;align-items:flex-start}.num{flex:none;width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#1b3550;color:var(--cyan);font-size:12px;font-weight:800}.step p{margin:2px 0 0;font-size:12px;line-height:1.55;color:var(--muted)}.step b{color:#e9f1ff}
+footer{text-align:center;color:#70819c;font-size:11px;margin-top:28px;line-height:1.7}
+@media(max-width:760px){nav{margin-bottom:40px}.layout{grid-template-columns:1fr}.hero{margin-bottom:25px}.card{padding:19px}.side{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.side{grid-template-columns:1fr}.wrap{width:min(100% - 22px,1040px)}.grid2{gap:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="brand"><div class="logo">✦</div><span>VEXCLIP <span style="color:#70dfee">AI</span></span></div><div class="navtag">AI SHORTS STUDIO</div></nav>
+<header class="hero">
+<div class="eyebrow"><span class="dot"></span> Turn long videos into vertical clips</div>
+<h1>Make every moment<br><span>short-form ready.</span></h1>
+<p>Apna authorized video upload karein ya YouTube link paste karein. VEXCLIP AI aapke liye vertical 9:16 clips banayega.</p>
+</header>
+<div class="layout">
+<section class="card">
+<h2>🎬 Create your clips</h2>
+<p class="sub">Start with a video source, then choose your clip settings.</p>
+<div class="tabs"><button class="tab active" type="button" id="urlTab">YouTube URL</button><button class="tab" type="button" id="fileTab">Upload video</button></div>
+<form id="clipForm">
+<div class="field" id="urlField"><label for="videoUrl">YouTube video link <span class="hint">Public / accessible video</span></label><input id="videoUrl" name="url" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url"></div>
+<div class="field" id="fileField" hidden><label>Choose your video <span class="hint">MP4, MOV, MKV, WEBM</span></label><label class="upload" for="videoFile"><span style="font-size:28px">⬆</span><strong>Tap to select a video</strong><small>Choose a file from your phone or computer</small><div class="file-name" id="fileName"></div></label><input id="videoFile" name="file" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/webm,video/*"></div>
+<div class="grid2">
+<div class="field"><label for="clipLength">Clip length <span class="hint">15–90 sec</span></label><input id="clipLength" name="clip_length" type="number" min="15" max="90" value="45" required></div>
+<div class="field"><label for="clipCount">Number of clips <span class="hint">1–15</span></label><input id="clipCount" name="clip_count" type="number" min="1" max="15" value="5" required></div>
+</div>
+<button class="primary" id="submitBtn" type="submit">✦ Generate my clips</button>
+</form>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="clips" id="clips"></div>
+</section>
+<aside class="side">
+<div class="card info"><div class="ico">📱</div><h3>Vertical 9:16 export</h3><p>Clips are exported in a portrait format suitable for YouTube Shorts, Reels and TikTok.</p></div>
+<div class="card info"><div class="ico">🧠</div><h3>Smart moment selection</h3><p>When speech transcription is available, the app looks for candidate moments. Results are not guaranteed to go viral.</p></div>
+<div class="card info"><h3>How it works</h3><div class="steps"><div class="step"><span class="num">1</span><p><b>Add a video</b><br>Paste a link or upload your own video.</p></div><div class="step"><span class="num">2</span><p><b>Choose settings</b><br>Set clip length and how many clips you need.</p></div><div class="step"><span class="num">3</span><p><b>Download clips</b><br>Wait for processing, then download each MP4.</p></div></div></div>
+</aside>
+</div>
+<footer>VEXCLIP AI · Use only videos you own or have permission to process.<br>Processing time depends on video length and available server resources.</footer>
+</div>
+<script>
+const urlTab=document.getElementById('urlTab'),fileTab=document.getElementById('fileTab');
+const urlField=document.getElementById('urlField'),fileField=document.getElementById('fileField');
+const fileInput=document.getElementById('videoFile'),fileName=document.getElementById('fileName');
+let sourceMode='url';
+function setMode(mode){sourceMode=mode;urlField.hidden=mode!=='url';fileField.hidden=mode!=='file';urlTab.classList.toggle('active',mode==='url');fileTab.classList.toggle('active',mode==='file');}
+urlTab.addEventListener('click',()=>setMode('url'));fileTab.addEventListener('click',()=>setMode('file'));
+fileInput.addEventListener('change',()=>{fileName.textContent=fileInput.files[0]?fileInput.files[0].name:'';});
+const form=document.getElementById('clipForm'),statusBox=document.getElementById('status'),clipsBox=document.getElementById('clips'),submitBtn=document.getElementById('submitBtn');
+function showStatus(message,type=''){statusBox.className='status show '+type;statusBox.textContent=message;}
+form.addEventListener('submit',async(e)=>{
+ e.preventDefault();clipsBox.replaceChildren();
+ const url=document.getElementById('videoUrl').value.trim(),file=fileInput.files[0];
+ if(sourceMode==='url'&&!url){showStatus('Pehle YouTube URL paste karein.','error');return;}
+ if(sourceMode==='file'&&!file){showStatus('Pehle apni video file select karein.','error');return;}
+ const length=Number(document.getElementById('clipLength').value),count=Number(document.getElementById('clipCount').value);
+ if(!Number.isInteger(length)||length<15||length>90||!Number.isInteger(count)||count<1||count>15){showStatus('Clip length 15–90 seconds aur clips ki sankhya 1–15 rakhein.','error');return;}
+ const data=new FormData();data.append('url',sourceMode==='url'?url:'');if(sourceMode==='file')data.append('file',file);data.append('clip_length',String(length));data.append('clip_count',String(count));
+ submitBtn.disabled=true;submitBtn.textContent='⏳ Processing video…';showStatus('Video process ho raha hai. Ismein kuch samay lag sakta hai. Page band na karein.');
+ try{
+  const response=await fetch('/api/process',{method:'POST',body:data});
+  let result;try{result=await response.json();}catch(_){throw new Error('Server se valid response nahi mila. Render Logs check karein.');}
+  if(!response.ok)throw new Error(result.detail||'Video processing failed.');
+  showStatus('✅ Processing complete! Neeche apne clips download karein. '+(result.note||''),'ok');
+  (result.clips||[]).forEach(clip=>{
+   const a=document.createElement('a');a.href=clip.url;a.download=clip.name||'';a.innerHTML='<span>⬇ '+(clip.name||'Download clip')+'</span><small>MP4</small>';clipsBox.appendChild(a);
+  });
+  if(!result.clips||!result.clips.length)showStatus('Server ne clips return nahi kiye. Render Logs check karein.','error');
+ }catch(err){showStatus('❌ '+err.message,'error');}
+ finally{submitBtn.disabled=false;submitBtn.textContent='✦ Generate my clips';}
+});
+</script>
+</body>
+</html>
